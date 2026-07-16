@@ -1,0 +1,33 @@
+{% extends "bibliotheque/base.html" %}
+
+{% block content %}
+
+<h2>Modifier un membre</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Nom :</label><br>
+        <input type="text" name="nom" value="{{ membre.nom }}" required>
+    </p>
+
+    <p>
+        <label>Téléphone :</label><br>
+        <input type="text" name="telephone" value="{{ membre.telephone }}" required>
+    </p>
+
+    <p>
+        <label>Email :</label><br>
+        <input type="email" name="email" value="{{ membre.email }}" required>
+    </p>
+
+    <button type="submit">Enregistrer les modifications</button>
+</form>
+
+<p>
+    <a href="{% url 'liste_membres' %}">Retour</a>
+</p>
+
+{% endblock %}
+

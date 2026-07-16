@@ -1,0 +1,30 @@
+{% extends "bibliotheque/base.html" %}
+
+{% block content %}
+
+<h2>Liste des membres</h2>
+
+<a href="{% url 'creer_membre' %}">Créer un membre</a>
+
+<ul>
+    {% for membre in membres %}
+        <li>
+            {{ membre.nom }} -
+            {{ membre.telephone }} -
+            {{ membre.email }}
+
+            <a href="{% url 'modifier_membre' membre.id %}">
+                Modifier
+            </a>
+
+            <a href="{% url 'supprimer_membre' membre.id %}">
+                Supprimer
+            </a>
+        </li>
+    {% empty %}
+        <li>Aucun membre enregistré.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+

@@ -1,0 +1,36 @@
+{% extends "bibliotheque/base.html" %}
+
+{% block content %}
+
+<h2>Liste des médias</h2>
+
+<p>
+    <a href="{% url 'ajouter_media' %}">Ajouter un média</a>
+</p>
+
+<p>
+    <a href="{% url 'creer_emprunt' %}">Créer un emprunt</a>
+</p>
+
+<ul>
+    {% for media in medias %}
+        <li>
+            {{ media.titre }}
+
+            {% if media.disponible %}
+                - Disponible
+            {% else %}
+                - Indisponible
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Aucun média enregistré.</li>
+    {% endfor %}
+</ul>
+
+<p>
+    <a href="{% url 'liste_membres' %}">Voir les membres</a>
+</p>
+
+{% endblock %}
+

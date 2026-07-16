@@ -1,0 +1,22 @@
+{% extends "bibliotheque/base.html" %}
+
+{% block content %}
+
+<h2>Supprimer un membre</h2>
+
+<p>
+    Êtes-vous sûr de vouloir supprimer
+    <strong>{{ membre.nom }}</strong> ?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+</form>
+
+<p>
+    <a href="{% url 'liste_membres' %}">Annuler</a>
+</p>
+
+{% endblock %}
+
